@@ -17,35 +17,37 @@ import './styles/app.css';
 import { addIcons } from 'ionicons';
 import {
   add,
-  alarmOutline,
-  bookOutline,
+  arrowUndoOutline,
   calendarOutline,
-  cartOutline,
   checkmarkCircleOutline,
-  codeSlashOutline,
   createOutline,
-  fitnessOutline,
+  homeOutline,
+  listOutline,
   settingsOutline,
+  statsChartOutline,
+  timeOutline,
   trashOutline
 } from 'ionicons/icons';
 
-// Inicialización y registro de componentes de Ionic
-initialize();
-defineCustomElements(window);
-
 addIcons({
   add,
-  alarmOutline,
-  bookOutline,
+  arrowUndoOutline,
   calendarOutline,
-  cartOutline,
   checkmarkCircleOutline,
-  codeSlashOutline,
   createOutline,
-  fitnessOutline,
+  homeOutline,
+  listOutline,
   settingsOutline,
+  statsChartOutline,
+  timeOutline,
   trashOutline
 });
 
-// Página principal
+// Piezas de las pestañas
+import './components/TareasTab.js';
+import './components/ResumenTabs.js';
+
+// Pantallas (cada una se registra como Web Component)
 import './pages/Homepage.js';
+import './pages/DetallePage.js';
+import './pages/AjustePage.js';

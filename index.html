@@ -1,16 +1,71 @@
-<!DOCTYPE html>
-<html lang="es" dir="ltr">
+<!doctype html>
+<html lang="es">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0" />
-  <title>CrisAgenda</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiAgenda</title>
 </head>
 
 <body>
   <ion-app>
-    <home-page></home-page>
+
+    <!-- 1. RUTAS: qué pantalla corresponde a cada URL -->
+    <ion-router>
+      <ion-route url="/" component="home-page"></ion-route>
+      <ion-route url="/tarea/:tareaId" component="detalle-page"></ion-route>
+      <ion-route url="/ajustes" component="ajustes-page"></ion-route>
+    </ion-router>
+
+    <!-- 2. MENÚ LATERAL: content-id apunta al outlet -->
+    <ion-menu content-id="main">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>MiAgenda</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-list>
+          <ion-menu-toggle auto-hide="false">
+            <ion-item href="/" router-direction="root">
+              <ion-icon slot="start" name="home-outline"></ion-icon>
+              <ion-label>Inicio</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          <ion-menu-toggle auto-hide="false">
+            <ion-item href="/ajustes">
+              <ion-icon slot="start" name="settings-outline"></ion-icon>
+              <ion-label>Ajustes</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <!-- 3. OUTLET: aquí se dibuja la pantalla activa -->
+    <ion-router-outlet id="main"></ion-router-outlet>
+
   </ion-app>
+
+  <!--<script type="module" src="/ionic/ionic.esm.js"></script>
+    <script nomodule src="/ionic/ionic.js"></script> -->
+
+  <script src="
+https://cdn.jsdelivr.net/npm/ionicons/dist/ionicons/ionicons.esm.js
+" type="module"></script>
+  <script nomodule src="
+https://cdn.jsdelivr.net/npm/ionicons/dist/ionicons/ionicons.js
+"></script>
+
+  <script src="
+https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js
+" type="module"></script>
+  <script nomodule src="
+https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js
+"></script>
+  <link href="
+https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css
+" rel="stylesheet" />
 
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -1,3 +1,4 @@
+/* 
 :root {
   --color-cabecera: #0f766e;
   --color-boton: #0f766e;
@@ -165,4 +166,80 @@ ion-content.fondo-agenda {
   border: 1px solid #2dd4bf;
   color: #115e59;
   font-weight: 600;
+}*/
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+html,
+body {
+
+    height: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+ion-app {
+
+    display: block;
+
+    height: 100%;
+
+}
+
+#app,
+
+home-page,
+ion-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =====================================
+   SESIÓN 4: NAVEGACIÓN
+   ===================================== */
+
+/* Las pestañas son elementos envoltorio: no deben alterar el diseño.
+   Con display: contents, su cabecera y su contenido se colocan
+   directamente dentro de ion-tab. */
+  tareas-tab,
+resumen-tab {
+  display: contents;
+}
+
+.etiqueta-tarea {
+  cursor: pointer;
+}
+
+.tarjeta-detalle {
+  margin: 0 0 16px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.detalle-hora {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  color: #666666;
+}
+
+.tarea-completada-titulo {
+  text-decoration: line-through;
+  color: #8A949E;
+}
+
+ion-menu ion-toolbar {
+  --background: #2456A6;
+  --color: white;
 }

@@ -47,9 +47,18 @@ let siguienteId = 6;
 export const esperar = (ms) =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
+let yaCargadas = false;
+
+
 // Simula una carga lenta de datos
 export async function cargarTareas() {
-  await esperar(800);
+
+  if(!yaCargadas){
+
+await esperar(800);
+yaCargadas =true;
+  }
+  
   return obtenerTareas();
 }
 
@@ -84,3 +93,24 @@ export function eliminarTarea(id) {
   tareas = tareas.filter((t) => t.id !== id);
   return obtenerTareas();
 }
+
+export function contarPendientes() {
+
+  return tareas.filter((t) => !t.completada).length;
+
+}
+
+
+export function contarCompletadas() {
+
+  return tareas.filter((t) => t.completada).length;
+
+}
+
+
+export function eliminarCompletadas() {
+
+  tareas = tareas.filter((t) => !t.completada);
+
+}
+
