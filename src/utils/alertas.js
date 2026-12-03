@@ -21,29 +21,17 @@ export async function confirmar(titulo, mensaje, textoAceptar = 'Aceptar') {
   return role === 'confirm';
 }
 
-// Pide los datos de una tarea. Devuelve { titulo, hora } o null si se cancela.
-export async function pedirDatosTarea(tarea = null) {
-  const alerta = document.createElement('ion-alert');
-  alerta.header = tarea ? 'Editar tarea' : 'Nueva tarea';
-  alerta.inputs = [
-    { name: 'titulo', type: 'text', placeholder: 'Título', value: tarea ? tarea.titulo : '' },
-    { name: 'hora', type: 'text', placeholder: 'Ej.: Hoy - 18:00', value: tarea ? tarea.hora : '' }
-  ];
-  alerta.buttons = [
-    { text: 'Cancelar', role: 'cancel' },
-    {
-      text: 'Guardar',
-      role: 'confirm',
-      // Devolver false impide que la alerta se cierre (título vacío)
-      handler: (datos) => (datos.titulo || '').trim() !== ''
-    }
-  ];
+// Muestra un aviso breve que se cierra solo. No espera a que desaparezca:
+// la aplicación puede seguir funcionando mientras se muestra.
+export async function mostrarToast(mensaje, color = 'dark', duracion = 2000) {
+  const toast = document.createElement('ion-toast');
+  toast.message = mensaje;
+  toast.color = color;
+  toast.duration = duracion;
+  toast.position = 'bottom';
 
-  const { role, data } = await mostrar(alerta);
-  if (role !== 'confirm') return null;
-
-  return {
-    titulo: data.values.titulo.trim(),
-    hora: (data.values.hora || '').trim() || 'Sin hora'
-  };
+  document.body.appendChild(toast);
+  toast.addEventListener('didDismiss', () => toast.remove());
+  await toast.present();
 }
+

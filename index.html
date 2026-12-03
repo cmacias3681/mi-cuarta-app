@@ -11,11 +11,14 @@
   <ion-app>
 
     <!-- 1. RUTAS: qué pantalla corresponde a cada URL -->
-    <ion-router>
-      <ion-route url="/" component="home-page"></ion-route>
-      <ion-route url="/tarea/:tareaId" component="detalle-page"></ion-route>
-      <ion-route url="/ajustes" component="ajustes-page"></ion-route>
-    </ion-router>
+   <ion-router>
+  <ion-route url="/" component="home-page"></ion-route>
+  <ion-route url="/tarea/:tareaId" component="detalle-page"></ion-route>
+  <ion-route url="/tarea/:tareaId/editar" component="formulario-page"></ion-route>
+  <ion-route url="/Nueva" component="formulario-page"></ion-route>
+  <ion-route url="/ajustes" component="ajustes-page"></ion-route>
+</ion-router>
+    
 
     <!-- 2. MENÚ LATERAL: content-id apunta al outlet -->
     <ion-menu content-id="main">

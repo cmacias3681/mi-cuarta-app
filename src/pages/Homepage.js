@@ -28,6 +28,12 @@ class Homepage extends HTMLElement {
         this.querySelector('resumen-tab').actualizarVista();
       }
     });
+    // Al volver desde Detalle o Formulario, esta pantalla no se crea otra vez:
+// ionViewWillEnter nos avisa para repintar las dos pestañas
+  this.addEventListener('ionViewWillEnter', () => {
+  this.querySelector('tareas-tab').refrescar();
+  this.querySelector('resumen-tab').actualizarVista();
+});
   }
 }
 

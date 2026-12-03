@@ -13,16 +13,20 @@ import '@ionic/core/css/display.css';
 // Estilos propios
 import './styles/app.css';
 
-// Registro de iconos
 import { addIcons } from 'ionicons';
 import {
   add,
   arrowUndoOutline,
+  briefcaseOutline,
   calendarOutline,
+  cartOutline,
   checkmarkCircleOutline,
   createOutline,
+  helpCircleOutline,
   homeOutline,
   listOutline,
+  personOutline,
+  schoolOutline,
   settingsOutline,
   statsChartOutline,
   timeOutline,
@@ -32,22 +36,32 @@ import {
 addIcons({
   add,
   arrowUndoOutline,
+  briefcaseOutline,
   calendarOutline,
+  cartOutline,
   checkmarkCircleOutline,
   createOutline,
+  helpCircleOutline,
   homeOutline,
   listOutline,
+  personOutline,
+  schoolOutline,
   settingsOutline,
   statsChartOutline,
   timeOutline,
   trashOutline
 });
 
-// Piezas de las pestañas
+initialize();
+defineCustomElements(window);
+
+// Piezas de las pestañas y ventanas
 import './components/TareasTab.js';
 import './components/ResumenTabs.js';
+import './components/AyudaModals.js';
 
-// Pantallas (cada una se registra como Web Component)
+// Pantallas
 import './pages/Homepage.js';
 import './pages/DetallePage.js';
 import './pages/AjustePage.js';
+import './pages/FormularioPage.js';

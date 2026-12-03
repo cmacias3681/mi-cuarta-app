@@ -2,18 +2,28 @@ import {
   cargarTareas,
   obtenerTareas,
   obtenerTarea,
-  agregarTarea,
   actualizarTarea,
-  eliminarTarea
-} from '../services/tareasService.js';
+  eliminarTarea,
+  obtenerCategoria,
+  obtenerPrioridad
+} 
+
+from '../services/tareasService.js';
 import { escaparHTML } from '../utils/html.js';
-import { confirmar, pedirDatosTarea } from '../utils/alertas.js';
+import { formatearFecha, estaVencida } from '../utils/fechas.js';
+import { confirmar } from '../utils/alertas.js';
 
 class TareasTab extends HTMLElement {
   constructor() {
     super();
     this.filtro = 'todas'; // todas | pendientes | completadas
+    this.cargado = false;
   }
+
+    refrescar() {
+           if(this.cargado) this.actualizarVista();
+
+    }
 
   connectedCallback() {
     this.router = document.querySelector('ion-router');
@@ -71,6 +81,7 @@ class TareasTab extends HTMLElement {
     try {
       await cargarTareas();
       this.actualizarVista();
+      this.cargado = true;
     } catch (error) {
       console.error(error);
       this.querySelector('#listaTareas').innerHTML =
@@ -123,20 +134,13 @@ class TareasTab extends HTMLElement {
   // ---------------------------------------------------
   // ACCIONES
   // ---------------------------------------------------
-  async crearTarea() {
-    const datos = await pedirDatosTarea();
-    if (!datos) return; // el usuario canceló
-    agregarTarea(datos.titulo, datos.hora);
-    this.actualizarVista();
+  crearTarea() {
+      this.router.push('/Nueva');
   }
 
-  async editarTarea(id) {
-    const tarea = obtenerTarea(id);
-    if (!tarea) return;
-    const datos = await pedirDatosTarea(tarea);
-    if (!datos) return;
-    actualizarTarea(id, datos);
-    this.actualizarVista();
+  editarTarea(id) {
+     this.router.push(`/tarea/${id}/editar`);
+
   }
 
   async eliminarConConfirmacion(id) {
@@ -166,33 +170,50 @@ class TareasTab extends HTMLElement {
     }
 
     lista.innerHTML = visibles
-      .map(
-        (t) => `
-        <ion-item>
-          <ion-checkbox slot="start" data-id="${t.id}"
-            aria-label="Completar ${escaparHTML(t.titulo)}"
-            ${t.completada ? 'checked' : ''}>
-          </ion-checkbox>
+    
+  .map((t) => {
+    const categoria = obtenerCategoria(t.categoria);
+    const prioridad = obtenerPrioridad(t.prioridad);
+    const vencida = !t.completada && estaVencida(t.fechaLimite);
 
-          <ion-label class="etiqueta-tarea ${t.completada ? 'tarea-completada' : ''}"
-            data-accion="detalle" data-id="${t.id}">
-            <h2>${escaparHTML(t.titulo)}</h2>
-            <p>${escaparHTML(t.hora)}</p>
-          </ion-label>
+    return `
+      <ion-item>
+        <ion-checkbox slot="start" data-id="${t.id}"
+          aria-label="Completar ${escaparHTML(t.titulo)}"
+          ${t.completada ? 'checked' : ''}>
+        </ion-checkbox>
 
-          <ion-button slot="end" fill="clear" data-accion="editar"
-            data-id="${t.id}" aria-label="Editar tarea">
-            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
-          </ion-button>
-          <ion-button slot="end" fill="clear" color="danger" data-accion="eliminar"
-            data-id="${t.id}" aria-label="Eliminar tarea">
-            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-          </ion-button>
-        </ion-item>
-      `
-      )
-      .join('');
+        <ion-icon slot="start" name="${categoria.icono}" color="primary"
+          aria-hidden="true"></ion-icon>
+
+        <ion-label class="etiqueta-tarea ${t.completada ? 'tarea-completada' : ''}"
+          data-accion="detalle" data-id="${t.id}">
+          <h2>${escaparHTML(t.titulo)}</h2>
+          <p class="${vencida ? 'fecha-vencida' : ''}">
+            ${escaparHTML(formatearFecha(t.fechaLimite))}${vencida ? ' · Vencida' : ''}
+          </p>
+        </ion-label>
+
+        <ion-badge slot="end" color="${prioridad.color}">
+          ${escaparHTML(prioridad.nombre)}
+        </ion-badge>
+
+        <ion-button slot="end" fill="clear" data-accion="editar"
+          data-id="${t.id}" aria-label="Editar tarea">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button slot="end" fill="clear" color="danger" data-accion="eliminar"
+          data-id="${t.id}" aria-label="Eliminar tarea">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    `;
+  })
+  .join('');
+        
   }
 }
+
+
 
 customElements.define('tareas-tab', TareasTab);
